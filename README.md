@@ -1,112 +1,169 @@
-<h1>Aapanel/Cpanel/Plesk Casino Server Configuration Guide</h1>
+# goldsvet-script-11.5
+⚠️ Important Notice About This Repository
+Welcome! This repository contains version 8.5 of our platform. Please read the following information carefully to understand what you're accessing and how it differs from our premium offerings.
 
-<p align="center">
-<img src="https://raw.githubusercontent.com/zeusbyte/goldsvet85/main/slot.png" alt="Alt Text" width="50%">
-</p>
-<p align="center"><a href="https://casinoplay.win" title="DEMO HERE"><strong>DEMO SITE HERE</strong></a></p>
+🔹 About Version 8.5 (This Repository)
+The code provided here is an earlier, limited version intended for public review and educational purposes. While it's functional, it does not include our premium integrations or advanced features.
 
-<ul>
-    <li>Set up your server with the following components:
-        <ul>
-            <li>OS Almalinux 8 / CentOS 7 recommended</li>
-            <li>Apache</li>
-            <li>MySQL</li>
-            <li>PHP 7.3-7.4</li>
-            <li>Laravel 8</li>
-            <li>Node.js 16</li>
-            <li>PM2</li>
-            <li>Redis</li>
-        </ul>
-    </li>
-    <li>Enforce SSL for the domain.</li>
-    <li>Extract/Clone this repo into public_html folder</li>
-    <li>Enable PHP Extension : Fileinfo, Imagick, Redis</li>
-    <li>Create a new email and set a password.</li>
-    <li>Create a new database and grant full access.</li>
-    <li>Import the SQL file located in the <code>/addons/db.sql</code> directory.</li>
-    <li>Ensure SSL is enforced for the domain.</li>
-    <li>Run on terminal under public_html folder : composer install </li>
-    <li>Generate SSL CRT, KEY, and BUNDLE. Copy the contents of your CRT/KEY/BUNDLE to files in the
-        <code>PTWEBSOCKET/SSL/</code> folder. Create a new email and password.</li>
-    <li>Create a new database, grant all access, and import the SQL file located in the <code>/addons/db.sql</code>
-        folder using PHPMYADMIN.</li>
-    <li>For file uploads:
-        <ul>
-            <li>
-                <p dir="auto">//**** Additional tip: As it includes demo user accounts, generate a new password hash
-                    for existing users and execute the following in phpMyAdmin (replace the hash)
-                    <a href="https://bcrypt-generator.com/" rel="nofollow">https://bcrypt-generator.com/</a>. If
-                    you need to hash a new word, for example, run this in phpMyAdmin:</p>
-                <p dir="auto">UPDATE w_users SET password =
-                    '$2a$12$s1RpwEx/oTL3vYQGZjC33eBHECRJb7gkjmAk9Tmyefub7gQ4nh8XS';</p>
-                <p dir="auto">// This ensures all users' passwords are set to: Test123 ********///</p>
-            </li>
-        </ul>
-    </li>
-</ul>
+🔸 About Version 11.5 (Demo & Production Version)
+The demo version available on our website is version 11.5, which is the most recent and fully-featured release. This version is not open source and is only available for commercial use through purchase or rental.
 
-<h2>SSL Specific Instructions</h2>
+Version 11.5 Includes:
+Full integration with premium sportsbook providers
 
-<ul>
-    <li>Delete any self-signed certificates.</li>
-    <li>Generate or install the Lets Encrypt one if available.</li>
-    <li>Save the text file via notepad or directly as follows:
-        <ul>
-            <li>Certificate (CRT) ==> crt.crt</li>
-            <li>Private Key (KEY) --> key.key</li>
-        </ul>
-    </li>
-    <li>Go to the folder <code>PTWebSocket/ssl</code> and replace those three files.</li>
-    <li>Edit <code>.env</code> and <code>/config/app.php</code> (URL line 65) for domain, database,
-        user/password, email, and password.</li>
-</ul>
+Access to live casino providers
 
-<h2>File Edits</h2>
+Enhanced admin and reporting tools
 
-<p dir="auto">Edit <code>/public/</code> Socket File Changes in *json files.</p>
+Improved performance and scalability for production environments
 
-<h2>Games Downloads</h2>
+Ongoing updates and support for licensed users
 
-<p>Currently, there are approximately 1000 games totaling 40 GB.</p>
-<p>Files uploaded soon.. or join our group to get it fast.</p>
+💼 Commercial Options
+If you are interested in using the full version (v11.5) in your own project, we offer two options:
 
-<h2>PM2 Commands</h2>
+Purchase the full source code
 
-<p>PM2 COMMANDS <a href="https://pm2.keymetrics.io/docs/usage/quick-start/" rel="nofollow">https://pm2.keymetrics.io/docs/usage/quick-start/</a></p>
+Rent the platform as a service
+For pricing, licensing, or further information, please contact us directly via the contact details provided in this repository or on our website.
 
-<p>FROM INSIDE <code>PTWEBSOCKET</code> web folder COMMANDS:</p>
-<code>pm2 start Arcade.js --watch</code>
-<code>pm2 start Server.js --watch</code>
-<code>pm2 start Slots.js --watch</code>
+🛠️ Aapanel / Cpanel / Plesk Casino Server Configuration Guide
+✅ Recommended Server Setup:
+OS: AlmaLinux 8 or CentOS 7
 
-<p>OR if you tested before and not expecting errors, all in one command:</p>
-<code>pm2 start Arcade.js --watch &amp;&amp; pm2 start Server.js --watch &amp;&amp; pm2 start Slots.js --watch</code>
+Web Server: Apache
 
-<p>SAMPLE USEFUL COMMANDS</p>
-<code>pm2 stop all</code>
-<code>pm2 delete all</code>
-<code>pm2 flush</code>
-<code>pm2 logs</code>
-<p>All commands on <a href="https://pm2.keymetrics.io/docs/usage/quick-start/" rel="nofollow">https://pm2.keymetrics.io/docs/usage/quick-start/</a></p>
+Database: MySQL
 
-<p>An extra tool called <code>wscat</code> can be used (install via SSH):</p>
-<code>wscat -c "wss://domain:PORT/slots"</code>
+PHP: Version 7.3 – 7.4
 
-<p>Example to make sure you get connected.</p>
-<p>Open ports in Firewall: <code>22154</code>, <code>22188</code>, <code>22197</code> (or whatever you set your Socket
-    file ports to).</p>
-<p>Run the site: It should work now if everything was set up correctly.</p>
+Laravel: Version 8
 
-<h2>Troubleshooting</h2>
+Node.js: Version 16
 
-<p dir="auto">Minor troubleshooting if your composer/artisan did not run correctly:</p>
+Process Manager: PM2
 
-<code>php artisan cache:clear &amp;&amp; php artisan view:clear &amp;&amp; php artisan config:clear &amp;&amp; php
-    artisan event:clear &amp;&amp; php artisan route:clear</code>
+Cache: Redis
 
-<h2>Have a Problem or Question?</h2>
+SSL: Enforce HTTPS for your domain
 
-<p dir="auto"><a href="https://t.me/TWFtYWggYWt1IHRha3V0IPCfpK" rel="nofollow">Telegram</a></p>
-<p dir="auto"><a href="https://t.me/goldsvetcasino1" rel="nofollow">Telegram Group</a></p>
-<p>Discord : @x.111x</p>
-<p dir="auto">&nbsp;</p>
+🔧 Installation Steps:
+Clone or extract this repository into your public_html folder.
+
+Enable PHP Extensions:
+
+fileinfo
+
+imagick
+
+redis
+
+Create a new email account for use with the system.
+
+Create a MySQL database and grant full privileges to a user.
+
+Import the SQL file from /addons/db.sql using phpMyAdmin or CLI.
+
+Run the following in the terminal (inside the public_html folder):
+
+bash
+Copy
+Edit
+composer install
+Generate and install SSL:
+
+Use a valid SSL certificate (Let’s Encrypt or commercial)
+
+Save files as:
+
+CRT: crt.crt
+
+KEY: key.key
+
+BUNDLE: cabundle.crt (if needed)
+
+Place them in PTWebSocket/ssl/
+
+Edit configuration files:
+
+.env
+
+/config/app.php (update the URL on line 65)
+
+Socket Configurations:
+
+Edit any necessary settings in .json files in /public/
+
+🔒 User Password Reset Tip
+This setup includes demo user accounts. If needed, regenerate password hashes using a tool like: https://bcrypt-generator.com
+
+Update password in the database with:
+
+sql
+Copy
+Edit
+UPDATE w_users SET password = '$2a$12$s1RpwEx/oTL3vYQGZjC33eBHECRJb7gkjmAk9Tmyefub7gQ4nh8XS';
+This will set all user passwords to Test123
+
+🎮 Game Files
+Currently, around 1000 games (~40GB) are supported.
+Files will be uploaded soon. For early access, join our support channels below.
+
+📦 PM2 Commands
+Start WebSocket services individually:
+
+bash
+Copy
+Edit
+pm2 start Arcade.js --watch  
+pm2 start Server.js --watch  
+pm2 start Slots.js --watch
+Or all at once:
+
+bash
+Copy
+Edit
+pm2 start Arcade.js --watch && pm2 start Server.js --watch && pm2 start Slots.js --watch
+Useful maintenance commands:
+
+bash
+Copy
+Edit
+pm2 stop all  
+pm2 delete all  
+pm2 flush  
+pm2 logs
+Full PM2 documentation
+
+🧪 Test WebSocket Connection (Optional)
+Install wscat:
+
+bash
+Copy
+Edit
+npm install -g wscat
+Then test:
+
+bash
+Copy
+Edit
+wscat -c "wss://your-domain.com:PORT/slots"
+Make sure you open the necessary ports (e.g., 22154, 22188, 22197) in your server’s firewall.
+
+🧹 Troubleshooting Commands
+If things don't load correctly, try clearing caches:
+
+bash
+Copy
+Edit
+php artisan cache:clear  
+php artisan view:clear  
+php artisan config:clear  
+php artisan event:clear  
+php artisan route:clear
+📬 Need Help?
+💬 Telegram: https://t.me/betplatformscript
+
+💻 Discord: https://discord.gg/5w5E8bkE
+
+🔗 Demo Site: https://demo.betplatform.dev/
