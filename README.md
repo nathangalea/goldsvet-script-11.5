@@ -164,6 +164,6 @@ php artisan route:clear
 📬 Need Help?
 💬 Telegram: https://t.me/betplatformscript
 
-💻 Discord: https://discord.gg/5w5E8bkE
+💻 Discord: https://discord.gg/3wEnGgjK
 
 🔗 Demo Site: https://demo.betplatform.dev/
