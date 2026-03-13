@@ -162,7 +162,7 @@ php artisan config:clear
 php artisan event:clear  
 php artisan route:clear
 📬 Need Help?
-💬 Telegram: https://t.me/betplatformscript
+💬 Telegram: https://t.me/supergoaladmi
 
 💻 Discord: https://discord.gg/3wEnGgjK
 
